@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAVY SENSI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #050008, #35005f);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    background: #111;
+    padding: 25px;
+    border-radius: 22px;
+    border: 1px solid #8b2cff;
+    box-shadow: 0 0 35px rgba(139,44,255,.4);
+}
+
+.logo {
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: #b968ff;
+    text-shadow: 0 0 15px #8b2cff;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #aaa;
+    margin: 8px 0 25px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 11px;
+    border: 1px solid #333;
+    background: #080808;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.gerar {
+    background: linear-gradient(90deg,#7c20ff,#a855f7);
+    color: white;
+}
+
+.copiar {
+    background: #292929;
+    color: white;
+}
+
+button:hover {
+    opacity: .85;
+    transform: scale(1.02);
+}
+
+.resultado {
+    display: none;
+    margin-top: 25px;
+    background: #080808;
+    padding: 16px;
+    border-radius: 15px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 5px;
+    border-bottom: 1px solid #252525;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.valor {
+    color: #c084fc;
+    font-weight: bold;
+}
+
+.dpi {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.aviso {
+    color: #777;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🔥 RAVY SENSI</div>
+
+<div class="subtitulo">
+Gerador de Sensi para Free Fire
+</div>
+
+
+<!-- DISPOSITIVO -->
+
+<label>📱 Escolha seu dispositivo</label>
+
+<select id="dispositivo">
+
+<option value="">Selecione seu dispositivo</option>
+
+<optgroup label="Samsung">
+<option>Galaxy A05</option>
+<option>Galaxy A06</option>
+<option>Galaxy A07</option>
+<option>Galaxy A15</option>
+<option>Galaxy A16</option>
+<option>Galaxy A25</option>
+<option>Galaxy A35</option>
+<option>Galaxy A55</option>
+<option>Galaxy S23</option>
+<option>Galaxy S24</option>
+<option>Galaxy S25</option>
+</optgroup>
+
+<optgroup label="Motorola">
+<option>Moto E13</option>
+<option>Moto E22</option>
+<option>Moto G14</option>
+<option>Moto G24</option>
+<option>Moto G34</option>
+<option>Moto G54</option>
+<option>Moto G84</option>
+<option>Edge 40</option>
+<option>Edge 50</option>
+</optgroup>
+
+<optgroup label="Xiaomi / Redmi">
+<option>Redmi 10</option>
+<option>Redmi 12</option>
+<option>Redmi 13</option>
+<option>Redmi Note 11</option>
+<option>Redmi Note 12</option>
+<option>Redmi Note 13</option>
+<option>Redmi Note 14</option>
+<option>Xiaomi 13</option>
+<option>Xiaomi 14</option>
+</optgroup>
+
+<optgroup label="POCO">
+<option>POCO X3</option>
+<option>POCO X3 Pro</option>
+<option>POCO X5</option>
+<option>POCO X5 Pro</option>
+<option>POCO X6</option>
+<option>POCO X6 Pro</option>
+<option>POCO F5</option>
+</optgroup>
+
+<optgroup label="Apple">
+<option>iPhone 11</option>
+<option>iPhone 12</option>
+<option>iPhone 13</option>
+<option>iPhone 14</option>
+<option>iPhone 15</option>
+<option>iPhone 16</option>
+<option>iPhone 17</option>
+</optgroup>
+
+<optgroup label="Realme">
+<option>Realme C35</option>
+<option>Realme C53</option>
+<option>Realme C55</option>
+<option>Realme C67</option>
+<option>Realme 11</option>
+<option>Realme 12</option>
+</optgroup>
+
+<option>Outro dispositivo</option>
+
+</select>
+
+
+<!-- TAMANHO DA SENSI -->
+
+<label>🎯 Tamanho da sensibilidade</label>
+
+<select id="tipo">
+
+<option value="">Escolha o tamanho</option>
+
+<option value="baixa">
+🟢 Sensibilidade Baixa
+</option>
+
+<option value="media">
+🟡 Sensibilidade Média
+</option>
+
+<option value="alta">
+🔴 Sensibilidade Alta
+</option>
+
+</select>
+
+
+<button class="gerar" onclick="gerarSensi()">
+🎲 GERAR RAVY SENSI
+</button>
+
+
+<!-- RESULTADO -->
+
+<div class="resultado" id="resultado">
+
+<div class="item">
+<span>📱 Dispositivo</span>
+<span class="valor" id="nome"></span>
+</div>
+
+<div class="item">
+<span>🎯 Tamanho</span>
+<span class="valor" id="tamanho"></span>
+</div>
+
+<div class="item">
+<span>🎯 Geral</span>
+<span class="valor" id="geral"></span>
+</div>
+
+<div class="item">
+<span>🔴 Ponto Vermelho</span>
+<span class="valor" id="red"></span>
+</div>
+
+<div class="item">
+<span>🔭 Mira 2x</span>
+<span class="valor" id="mira2"></span>
+</div>
+
+<div class="item">
+<span>🔭 Mira 4x</span>
+<span class="valor" id="mira4"></span>
+</div>
+
+<div class="item">
+<span>🎯 Mira AWM</span>
+<span class="valor" id="awm"></span>
+</div>
+
+<div class="item">
+<span>👀 Olhadinha</span>
+<span class="valor" id="olhadinha"></span>
+</div>
+
+<div class="item">
+<span>📱 DPI recomendada</span>
+<span class="dpi" id="dpi"></span>
+</div>
+
+<div class="item">
+<span>🔘 Tamanho do botão</span>
+<span class="valor" id="botao"></span>
+</div>
+
+<button class="copiar" onclick="copiarSensi()">
+📋 COPIAR CONFIGURAÇÃO
+</button>
+
+</div>
+
+
+<div class="aviso">
+As configurações são sugestões. Ajuste conforme seu aparelho e preferência.
+</div>
+
+</div>
+
+
+<script>
+
+function aleatorio(min, max) {
+    return Math.floor(
+        Math.random() * (max - min + 1)
+    ) + min;
+}
+
+
+function gerarSensi() {
+
+    const dispositivo =
+        document.getElementById("dispositivo").value;
+
+    const tipo =
+        document.getElementById("tipo").value;
+
+
+    if (!dispositivo || !tipo) {
+
+        alert(
+            "⚠️ Escolha o dispositivo e o tamanho da sensibilidade!"
+        );
+
+        return;
+    }
+
+
+    let geral;
+    let red;
+    let mira2;
+    let mira4;
+    let awm;
+    let olhadinha;
+    let dpi;
+    let botao;
+    let tamanho;
+
+
+    // BAIXA
+
+    if (tipo === "baixa") {
+
+        geral = aleatorio(90,130);
+        red = aleatorio(80,120);
+        mira2 = aleatorio(70,110);
+        mira4 = aleatorio(60,100);
+        awm = aleatorio(50,90);
+        olhadinha = aleatorio(80,120);
+
+        dpi = aleatorio(350,500);
+        botao = aleatorio(45,60);
+
+        tamanho = "🟢 BAIXA";
+    }
+
+
+    // MÉDIA
+
+    else if (tipo === "media") {
+
+        geral = aleatorio(130,165);
+        red = aleatorio(120,160);
+        mira2 = aleatorio(110,150);
+        mira4 = aleatorio(100,140);
+        awm = aleatorio(70,110);
+        olhadinha = aleatorio(120,160);
+
+        dpi = aleatorio(450,650);
+        botao = aleatorio(40,55);
+
+        tamanho = "🟡 MÉDIA";
+    }
+
+
+    // ALTA
+
+    else {
+
+        geral = aleatorio(180,200);
+        red = aleatorio(170,200);
+        mira2 = aleatorio(160,195);
+        mira4 = aleatorio(145,185);
+        awm = aleatorio(100,150);
+        olhadinha = aleatorio(175,200);
+
+        dpi = aleatorio(500,800);
+        botao = aleatorio(40,55);
+
+        tamanho = "🔴 ALTA";
+    }
+
+
+    document.getElementById("nome").innerText =
+        dispositivo;
+
+    document.getElementById("tamanho").innerText =
+        tamanho;
+
+    document.getElementById("geral").innerText =
+        geral;
+
+    document.getElementById("red").innerText =
+        red;
+
+    document.getElementById("mira2").innerText =
+        mira2;
+
+    document.getElementById("mira4").innerText =
+        mira4;
+
+    document.getElementById("awm").innerText =
+        awm;
+
+    document.getElementById("olhadinha").innerText =
+        olhadinha;
+
+    document.getElementById("dpi").innerText =
+        dpi;
+
+    document.getElementById("botao").innerText =
+        botao + "%";
+
+
+    document.getElementById("resultado").style.display =
+        "block";
+}
+
+
+function copiarSensi() {
+
+    const texto = `
+🔥 RAVY SENSI 🔥
+
+📱 Dispositivo:
+${document.getElementById("nome").innerText}
+
+🎯 Tamanho da Sensi:
+${document.getElementById("tamanho").innerText}
+
+🎯 Geral:
+${document.getElementById("geral").innerText}
+
+🔴 Ponto Vermelho:
+${document.getElementById("red").innerText}
+
+🔭 Mira 2x:
+${document.getElementById("mira2").innerText}
+
+🔭 Mira 4x:
+${document.getElementById("mira4").innerText}
+
+🎯 Mira AWM:
+${document.getElementById("awm").innerText}
+
+👀 Olhadinha:
+${document.getElementById("olhadinha").innerText}
+
+📱 DPI:
+${document.getElementById("dpi").innerText}
+
+🔘 Botão:
+${document.getElementById("botao").innerText}
+`;
+
+    navigator.clipboard.writeText(texto.trim());
+
+    alert("✅ RAVY SENSI copiada!");
+}
+
+</script>
+
+</body>
+</html>
